@@ -27,3 +27,20 @@ export async function getLatestProducts() {
         }
     ))
 }
+
+export async function getFilteredProducts(sort: 'asc' | 'desc') {
+    await connection();
+
+    const products = await prisma.product.findMany({
+        orderBy: { price: sort },
+        where: { stock : {gt: 0 }} 
+    })
+
+    return products.map((product) => (
+        {
+            ...product,
+            price: product.price.toString(),
+            rating: product.rating.toString()
+        }
+    ))
+}

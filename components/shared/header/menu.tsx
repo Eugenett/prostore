@@ -7,6 +7,8 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 const Menu = () => {
     return (<div className="flex justify-end gap-3">
         <nav className="md:flex hidden w-full max-w-xs gap-1">
+            <Link href="/sorted-products">Sorted Products</Link>
+
             <ModeToggle />
 
                 <Link href="/cart"
