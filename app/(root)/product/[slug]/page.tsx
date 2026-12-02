@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { buttonVariants } from '@/components/ui/button';
+import ProductImages from '@/components/shared/product/product-images';
 
 type ProductDetailsType = {
     params: Promise< {slug: string} >;
@@ -23,7 +24,9 @@ async function ProductDetails({params}: ProductDetailsType) {
             <div className='grid grid-cols-1 md:grid-cols-5'>
 
                 {/*Images Column*/}
-                <div className="col-span-2"></div>
+                <div className="col-span-2">
+                    <ProductImages images={product.images} />
+                </div>
 
                 <div className="col-span-2 p-5">
                     <div className="flex flex-col gap-6">
