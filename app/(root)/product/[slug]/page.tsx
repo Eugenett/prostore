@@ -18,6 +18,7 @@ async function ProductDetails({params}: ProductDetailsType) {
     const product = await getProductBySlug(slug);
 
     if (!product) notFound();
+    console.log('test');
 
     return (
         <section>
