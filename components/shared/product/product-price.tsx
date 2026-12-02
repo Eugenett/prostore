@@ -1,4 +1,4 @@
-const ProductPrice = ({value} : {value: number}) => {
+const ProductPrice = ({value} : {value: number; className?: string}) => {
     const stringValue = value.toFixed(2);
     const [int, float] = stringValue.split('.');
     
