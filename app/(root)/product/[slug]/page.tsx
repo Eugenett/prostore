@@ -25,7 +25,7 @@ async function ProductDetails({params}: ProductDetailsType) {
 
                 {/*Images Column*/}
                 <div className="col-span-2">
-                    <ProductImages images={product.images} />
+                    <ProductImages images={product.images!} />
                 </div>
 
                 <div className="col-span-2 p-5">
