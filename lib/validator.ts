@@ -9,8 +9,6 @@ const currency = z
     'Price must have exactly two decimal places (e.g., 49.99)'
   );
 
-
-
 // Schema for inserting a product
 export const insertProductSchema = z.object({
   name: z.string().min(3, 'Name must be at least 3 characters'),
@@ -23,5 +21,11 @@ export const insertProductSchema = z.object({
   isFeatured: z.boolean(),
   banner: z.string().nullable(),
   price: currency
+});
+
+// SignIn Schema
+export const signInSchema = z.object({
+  email: z.email('Invalid email'),
+  password: z.string().min(6, 'Password must be at least 6 characters'),
 });
 
