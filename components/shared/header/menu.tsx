@@ -3,6 +3,7 @@ import ModeToggle from "./mode-toggle";
 import { EllipsisVerticalIcon, ShoppingCartIcon, UserIcon } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import UserButton from "./user-button";
 
 const Menu = () => {
     return (<div className="flex justify-end gap-3">
@@ -18,10 +19,12 @@ const Menu = () => {
 
                 </Link>
 
-                <Link href="/sign-in" className={buttonVariants({variant: "default"})}>
+                {/* <Link href="/sign-in" className={buttonVariants({variant: "default"})}>
                  <UserIcon />
                     Sign In
-                </Link>
+                </Link> */}
+
+                <UserButton />
         </nav>
         <nav className="md:hidden">
             <Sheet>
@@ -38,10 +41,11 @@ const Menu = () => {
 
                 </Link>
 
-                <Link href="/sign-in" className={buttonVariants({variant: "default"})}>
+                {/* <Link href="/sign-in" className={buttonVariants({variant: "default"})}>
                  <UserIcon />
                     Sign In
-                </Link>
+                </Link> */}
+                <UserButton />
                 </SheetContent>
             </Sheet>
         </nav>

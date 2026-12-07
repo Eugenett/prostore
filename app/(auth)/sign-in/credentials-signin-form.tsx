@@ -8,11 +8,13 @@ import { signInWithCredentials } from "@/lib/actions/user.actions";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { Button } from "@/components/ui/button";
+import { useSearchParams } from 'next/navigation';
+
 
 
 const SignInButton = () => {
   const { pending } = useFormStatus();
-  console.log(pending);
+
   return (
     
     <Button type="submit" disabled={pending} className='w-full' variant='default'>
@@ -29,9 +31,13 @@ const CredentialsSignInForm = () => {
         success: false,
     });
 
-    
+    const searchParams = useSearchParams();
+    const callbackUrl = searchParams.get('callbackUrl') || '/';
+
+
     return ( 
     <form action={action}>
+        <input type="hidden" name="callbackUrl" value={callbackUrl} />
         <div className="space-y-6">
             <div>
                 <Label htmlFor="email" className="mb-1">

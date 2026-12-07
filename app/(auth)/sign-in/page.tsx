@@ -15,11 +15,19 @@ import {
 import Link from 'next/link';
 import Image from 'next/image';
 
-async function SignInContent() {
+
+type SignInProps = {
+    searchParams: Promise<{ callbackUrl?: string }>
+}
+
+
+async function SignInContent({ searchParams} : SignInProps ) {
   const session = await auth();
 
+  const { callbackUrl } = await searchParams;
+
   if (session?.user) {
-    redirect('/');
+    return redirect(callbackUrl || '/');
   }
 
   return (
@@ -52,10 +60,10 @@ async function SignInContent() {
   );
 }
 
-export default function SignInPage() {
+export default function SignInPage({ searchParams}: SignInProps ) {
   return (
     <Suspense fallback={<p>Checking session...</p>}>
-      <SignInContent />
+      <SignInContent searchParams={ searchParams }/>
     </Suspense>
   );
 }
