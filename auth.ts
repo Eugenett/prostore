@@ -61,15 +61,28 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                 id: user.id,
                 name: user.name,
                 email: user.email,
+                role: user.role
             };
       }
     }),
   ],
 
   callbacks: {
+        async jwt({ token, user }) {
+          if (user && user.role) {
+            token.role = user.role;
+          }
+
+          return token;
+        },
         async session({ session, token }) {
-            if (session.user && token.sub) {
-            session.user.id = token.sub;
+            if (session.user ) {
+              
+              if (token.sub) {
+                session.user.id = token.sub;
+              }
+
+              session.user.role = token.role;
             }
 
             return session;

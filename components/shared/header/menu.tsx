@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ModeToggle from "./mode-toggle";
-import { EllipsisVerticalIcon, ShoppingCartIcon, UserIcon } from "lucide-react";
+import { EllipsisVerticalIcon, ShoppingCartIcon } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import UserButton from "./user-button";
@@ -19,11 +19,6 @@ const Menu = () => {
 
                 </Link>
 
-                {/* <Link href="/sign-in" className={buttonVariants({variant: "default"})}>
-                 <UserIcon />
-                    Sign In
-                </Link> */}
-
                 <UserButton />
         </nav>
         <nav className="md:hidden">
@@ -41,10 +36,6 @@ const Menu = () => {
 
                 </Link>
 
-                {/* <Link href="/sign-in" className={buttonVariants({variant: "default"})}>
-                 <UserIcon />
-                    Sign In
-                </Link> */}
                 <UserButton />
                 </SheetContent>
             </Sheet>

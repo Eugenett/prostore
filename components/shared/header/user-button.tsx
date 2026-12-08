@@ -1,4 +1,5 @@
 import { auth } from "@/auth";
+import { connection } from 'next/server';
 import { Suspense } from "react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
@@ -16,6 +17,9 @@ import {
 import { signOutFn } from "@/lib/actions/user.actions";
 
 const UserData = async () => {
+
+    await connection();
+    
     const session = await auth();
 
 
@@ -58,7 +62,7 @@ const UserData = async () => {
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
-                <DropdownMenuItem>
+                
                     <form action={signOutFn}>
                         <DropdownMenuItem
                             nativeButton={true}
@@ -72,12 +76,11 @@ const UserData = async () => {
                             Sign Out
                         </DropdownMenuItem>
                     </form>
-                </DropdownMenuItem>
+                
                 </DropdownMenuGroup>
             </DropdownMenuContent>
             </DropdownMenu>
         )
-    
     }
 
 }

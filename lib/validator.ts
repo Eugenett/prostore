@@ -29,3 +29,13 @@ export const signInSchema = z.object({
   password: z.string().min(6, 'Password must be at least 6 characters'),
 });
 
+// SignUp Schema
+export const signUpSchema = z.object({
+  name: z.string().min(3, 'Name must me at least 3 characters'),
+  email: z.email('Invalid email address'),
+  password: z.string().min(3, 'Password must be at least 3 characters'),
+  confirmPassword: z.string().min(3, 'Confirmation password must be at least 3 characters'),
+}).refine((data) => data.password === data.confirmPassword, {
+  message: 'Passwords don\'t match',
+  path: ['confirmPassword']
+});
